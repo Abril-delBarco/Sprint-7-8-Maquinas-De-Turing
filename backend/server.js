@@ -10,6 +10,7 @@ if (!process.env.JWT_SECRET || !process.env.MONGO_URI) {
 }
 
 const authRoutes = require('./routes/authRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -38,6 +39,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/pedidos', orderRoutes);
 
 try {
   const productRoutes = require('./routes/productRoutes');
