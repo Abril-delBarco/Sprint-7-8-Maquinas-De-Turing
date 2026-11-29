@@ -299,8 +299,9 @@ h1, h2, h3 {
   transition: max-height var(--transicion);
 }
 
+/* 460px: con sesión iniciada el menú tiene 7 opciones (Perfil, Mis Pedidos, Cerrar sesión) */
 .nav-principal.nav--abierto {
-  max-height: 260px;
+  max-height: 460px;
 }
 
 .nav-principal__lista {
