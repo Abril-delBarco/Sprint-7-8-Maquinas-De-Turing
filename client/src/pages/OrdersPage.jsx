@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+
 export const OrdersPage = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -15,15 +18,19 @@ export const OrdersPage = () => {
 
     const fetchOrders = async () => {
       try {
-        const res = await fetch("http://localhost:3000/api/orders/my-orders", {
+        const res = await fetch(`${API_URL}/api/pedidos/mis-pedidos`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
+
+        if (!res.ok) throw new Error("No se pudieron cargar los pedidos");
+
         const data = await res.json();
-        setOrders(data);
-      } catch (error) {
-        console.error("Error cargando pedidos:", error);
+        setOrders(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Error cargando pedidos:", err);
+        setError(err.message);
       } finally {
         setLoading(false);
       }
@@ -33,6 +40,7 @@ export const OrdersPage = () => {
   }, [navigate]);
 
   if (loading) return <p>Cargando pedidos...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
     <div>

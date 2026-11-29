@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+
 export const CartPage = () => {
   const { cart, updateQuantity, removeFromCart, totalPrice, clearCart } = useCart();
   const [loading, setLoading] = useState(false);
@@ -20,7 +22,7 @@ export const CartPage = () => {
     setError(null);
 
     try {
-      const response = await fetch("http://localhost:3000/api/orders", {
+      const response = await fetch(`${API_URL}/api/pedidos`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -28,11 +30,9 @@ export const CartPage = () => {
         },
         body: JSON.stringify({
           items: cart.map((item) => ({
-            producto: item._id,
-            cantidad: item.quantity,
-            precio: item.precio,
+            product: item._id,
+            quantity: item.quantity,
           })),
-          total: totalPrice,
         }),
       });
 
