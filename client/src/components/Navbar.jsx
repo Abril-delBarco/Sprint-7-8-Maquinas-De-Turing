@@ -171,7 +171,12 @@ export default function Navbar({ cartCount = 0, carrito = [] }) {
               )}
             </button>
 
-            <MiniCarrito carrito={carrito} abierto={carritoAbierto} />
+            {/* onCerrar cierra el desplegable al tocar sus links o la X */}
+            <MiniCarrito
+              carrito={carrito}
+              abierto={carritoAbierto}
+              onCerrar={() => setCarritoAbierto(false)}
+            />
           </div>
 
           <button

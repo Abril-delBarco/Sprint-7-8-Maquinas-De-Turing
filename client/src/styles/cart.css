@@ -1,0 +1,224 @@
+/* Estilos de /carrito (CartPage) y /mis-pedidos (OrdersPage).
+   Usa las variables de color y tipografía definidas en index.css. */
+
+.carrito-seccion {
+  padding-block: 2.5rem 4rem;
+}
+
+.carrito-seccion .titulo-seccion {
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Carrito ---------- */
+.carrito-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carrito-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+}
+
+.carrito-item__img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background-color: var(--color-fondo-alt);
+  border-radius: var(--radio-chico);
+}
+
+.carrito-item__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.05rem;
+  color: var(--color-texto);
+}
+
+.carrito-item__precio {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+/* En celular, cantidad + subtotal + eliminar ocupan una fila completa abajo */
+.carrito-item__acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.carrito-cantidad {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+}
+
+.carrito-cantidad button {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.carrito-cantidad button:hover {
+  background-color: var(--color-fondo-alt);
+}
+
+.carrito-cantidad span {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.carrito-item__subtotal {
+  font-weight: 700;
+  color: var(--color-terracota);
+}
+
+.carrito-item__eliminar {
+  border: none;
+  background: none;
+  color: var(--color-texto-suave);
+  text-decoration: underline;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.carrito-item__eliminar:hover {
+  color: var(--color-terracota);
+}
+
+.carrito-resumen {
+  margin-top: 1.5rem;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carrito-resumen__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+}
+
+.carrito-resumen__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.carrito-error {
+  color: #9b2c2c;
+  font-size: 0.9rem;
+}
+
+.carrito-vacio {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--color-texto-suave);
+}
+
+.carrito-vacio .boton {
+  margin-top: 1rem;
+}
+
+/* ---------- Mis pedidos ---------- */
+.pedidos-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pedido {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+}
+
+.pedido__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.pedido__numero {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+}
+
+.pedido__fecha {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.pedido__estado {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--color-fondo-salvia);
+  color: var(--color-salvia-oscuro);
+}
+
+.pedido__items {
+  list-style: none;
+  padding-block: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.pedido__items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pedido__total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-borde);
+  font-weight: 700;
+}
+
+/* ---------- Pantallas medianas en adelante ---------- */
+@media (min-width: 700px) {
+  .carrito-item {
+    grid-template-columns: 72px 1fr auto;
+  }
+
+  .carrito-item__acciones {
+    grid-column: auto;
+    gap: 1.5rem;
+  }
+}

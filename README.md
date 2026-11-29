@@ -12,8 +12,8 @@ un **carrito global** con Context API, **rutas protegidas** y el **despliegue** 
 
 | Parte                         | URL                       |
 |-------------------------------|---------------------------|
-| Frontend (Vercel)             | [URL DEL FRONTEND]        |
-| Backend / API (Render)        | [URL DEL BACKEND]         |
+| Frontend (Vercel)             | https://hermanos-jota-itba10.vercel.app      |
+| Backend / API (Render)        | https://hermanos-jota-api-3g6b.onrender.com |
 | Base de datos                 | MongoDB Atlas             |
 
 > El backend está en el plan gratuito de Render: si pasa un rato sin uso se "duerme", y la
